@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -282,7 +281,7 @@
                     Ingresa tus credenciales para continuar.
                 </p>
 
-                <form id="loginForm">
+                <form id="loginForm" action="validar_login.php" method="POST">
 
                     <div class="mb-3">
                         <label for="usuario" class="form-label">
@@ -298,6 +297,7 @@
                                 type="text"
                                 class="form-control"
                                 id="usuario"
+                                name="usuario"
                                 placeholder="Ingresa tu usuario"
                                 required
                             >
@@ -318,6 +318,7 @@
                                 type="password"
                                 class="form-control"
                                 id="password"
+                                name="password"
                                 placeholder="Ingresa tu contraseña"
                                 required
                             >
@@ -376,7 +377,6 @@
         const eyeIcon = document.getElementById('eyeIcon');
 
         togglePassword.addEventListener('click', function () {
-
             if (password.type === 'password') {
                 password.type = 'text';
                 eyeIcon.classList.replace('bi-eye', 'bi-eye-slash');
@@ -384,24 +384,6 @@
                 password.type = 'password';
                 eyeIcon.classList.replace('bi-eye-slash', 'bi-eye');
             }
-
-        });
-
-        // Validación visual del formulario
-        document.getElementById('loginForm').addEventListener('submit', function (event) {
-
-            event.preventDefault();
-
-            const usuario = document.getElementById('usuario').value.trim();
-            const clave = password.value.trim();
-
-            if (usuario === '' || clave === '') {
-                alert('Por favor, completa todos los campos.');
-                return;
-            }
-
-            alert('Diseño de Login: validación visual realizada correctamente. No hay autenticación conectada.');
-
         });
 
         // Recuperar contraseña (solo demostración)
